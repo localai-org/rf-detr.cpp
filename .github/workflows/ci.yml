@@ -51,7 +51,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DRFDETR_BUILD_TESTS=ON \
             -DRFDETR_BUILD_CLI=ON \
-            -DGGML_NATIVE=ON \
+            -DGGML_NATIVE=OFF \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
@@ -84,8 +84,8 @@ jobs:
   # calls all build clean on gcc and stop MSVC on the first file.
   #
   # CPU only, no model downloads — this guards the compile, not the numbers,
-  # which the ubuntu smoke-test job already covers. GGML_NATIVE=ON matches the
-  # ubuntu build job: CI only has to run on its own runner.
+  # which the ubuntu smoke-test job already covers. This job keeps
+  # GGML_NATIVE=ON because its binary never leaves its own runner.
   # -----------------------------------------------------------------------
   build-windows:
     name: Build & unit tests (MSVC)
